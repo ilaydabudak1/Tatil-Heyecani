@@ -1,7 +1,7 @@
 // Biniş Kartı tasarımı: kaydırınca belirme, hero'da uçan uçak, bilet şeritleri.
 (function () {
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var els = document.querySelectorAll(".about-heading,.services-heading,.service,.brand-partner,.footer-sutun");
+  var els = document.querySelectorAll(".about-heading,.services-heading,.service,.footer-sutun");
   els.forEach(function (el, i) { el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 110 + "ms"; });
   if (reduce || !("IntersectionObserver" in window)) {
     els.forEach(function (el) { el.classList.add("in"); });
@@ -120,6 +120,7 @@
     var paragraflar = metin.querySelectorAll(":scope > p:not(.about-lead):not(.about-next)");
     var duraklar = [metin.querySelector(".about-lead"), paragraflar[0], paragraflar[1], metin.querySelector(".about-values")].filter(Boolean);
     var son = metin.querySelector(".about-next");
+    var imza = metin.querySelector(".about-imza");
     rota.className = "rota";
     rota.setAttribute("aria-hidden", "true");
     rota.innerHTML = '<span class="rota-ist">IST</span><span class="rota-cizgi"></span><span class="rota-dolu"></span>' +
@@ -147,6 +148,7 @@
         noktalar[i].classList.toggle("yandi", geldi);
       });
       if (son) son.classList.toggle("durak-acik", p >= 0.99);
+      if (imza) imza.classList.toggle("imza-acik", p >= 0.99);
     };
     // Durakların yeri: metin uzunluğu değişince (dil, ekran genişliği) yeniden ölçülür.
     var olc = function () {
@@ -172,4 +174,55 @@
     if (rota.parentNode) rota.remove();
     console.warn("Uçuş rotası animasyonu kapatıldı:", hata);
   }
+})();
+
+// ================= ÜST MENÜ: AKTİF LİNK (2026-12-21) =================
+// Ekranın ortasından geçen bölümün menü linki "aktif" olur (beyaz + altın çizgi).
+// Sayfanın sonunda (footer göründüğünde) "İletişim" aktif olur. Kaydırma takibi IntersectionObserver ile.
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var linkler = {}, bolumler = [];
+  document.querySelectorAll('.nav-links a[href^="#"]').forEach(function (a) {
+    var hedef = document.getElementById(a.getAttribute("href").slice(1));
+    if (hedef) { linkler[hedef.id] = a; bolumler.push(hedef); }
+  });
+  if (!bolumler.length) return;
+  var ortadaki = bolumler[0].id, sondaki = bolumler[bolumler.length - 1], altta = false;
+  var isaretle = function () {
+    var aktif = altta ? sondaki.id : ortadaki;
+    Object.keys(linkler).forEach(function (id) {
+      var a = linkler[id], evet = id === aktif;
+      a.classList.toggle("aktif", evet);
+      if (evet) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+    });
+  };
+  var orta = new IntersectionObserver(function (girdiler) {
+    girdiler.forEach(function (g) { if (g.isIntersecting) ortadaki = g.target.id; });
+    isaretle();
+  }, { rootMargin: "-45% 0px -54% 0px" });
+  bolumler.forEach(function (b) { orta.observe(b); });
+  new IntersectionObserver(function (girdiler) {
+    altta = girdiler[0].intersectionRatio >= 0.6;
+    isaretle();
+  }, { threshold: [0, 0.6, 1] }).observe(sondaki);
+  isaretle();
+})();
+
+// ================= LOGO: MAVİ ZEMİNİ ŞEFFAF (2026-12-21) =================
+// images/logo.jpeg değişmez. Mavi zemin lacivert menüde kutu gibi durduğu için tarayıcıda bir SVG filtresiyle
+// yalnızca mavi kısım şeffaf yapılır: kırmızı kanalı düşük (mavi) pikseller görünmez, beyaz yazı ve turuncu kutu kalır.
+// JS çalışmazsa logo altın çerçeveli hâliyle görünür.
+(function () {
+  var logo = document.querySelector(".navbar .logo");
+  if (!logo) return;
+  var ns = "http://www.w3.org/2000/svg";
+  var svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("width", "0");
+  svg.setAttribute("height", "0");
+  svg.style.position = "absolute";
+  svg.innerHTML = '<filter id="logo-zemin-sil" color-interpolation-filters="sRGB">' +
+    '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2.2 0 0 0 -0.95"/></filter>';
+  document.body.appendChild(svg);
+  logo.classList.add("logo-seffaf");
 })();
