@@ -656,3 +656,268 @@ footer {
     .footer-ust { grid-template-columns:1fr; gap:26px; }
     footer { padding:30px 6% 20px; }
 }
+
+
+/* ================= BİNİŞ KARTI TASARIMI (2026-12-21) =================
+   Logonun mavisi + ananas turuncusu. Bu bloğu silersen site eski hâline döner. */
+/* Öneriler için ortak: kaydırınca belirme + hero süsleri. "translate" kullanılır, mevcut hover "transform"larıyla çakışmaz. */
+html,body{overflow-x:clip}
+.rv{opacity:0;translate:0 28px;transition:opacity .7s ease,translate .7s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;translate:none}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero>*:not(.deco){position:relative;z-index:3}
+.deco{position:absolute;inset:0;z-index:1;pointer-events:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;translate:none}.deco .ucak{display:none}}
+:root{--mavi:#2f6db5;--portakal:#f5a623;--gece:#0f2547}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+.btn,.brand-partner-button{background:var(--portakal);border-color:var(--portakal);color:var(--gece)}
+.btn{box-shadow:0 10px 26px rgba(245,166,35,.4);transition:transform .25s,background .25s,color .25s}
+.btn:hover{background:#fff;color:var(--mavi);transform:translateY(-3px)}
+.hero{background:linear-gradient(180deg,rgba(15,37,71,.3),rgba(15,37,71,.8)),url(images/LONDON.jpg) center/cover}
+.hero h1{font-size:clamp(34px,6vw,64px);font-weight:800;letter-spacing:-1px;line-height:1.1}
+.hero p{text-transform:uppercase;letter-spacing:4px;font-size:14px;color:#ffd58a}
+.deco svg{width:100%;height:100%}
+.deco path{fill:none;stroke:rgba(255,255,255,.5);stroke-width:2;stroke-dasharray:8 12;animation:rota 1.4s linear infinite}
+.deco .ucak{fill:#ffd58a;font-size:36px}
+@keyframes rota{to{stroke-dashoffset:-40}}
+.section-kicker{color:var(--mavi)}
+.about-values b::before{content:"✈";color:var(--portakal);font-size:14px}
+.services{filter:drop-shadow(0 12px 22px rgba(15,37,71,.13))}
+.service{border:0;border-radius:14px;padding:72px 26px 28px;transition:transform .35s cubic-bezier(.3,1.4,.5,1);
+  -webkit-mask:radial-gradient(circle 11px at 0 46px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 46px,#0000 98%,#000) right/51% 100% no-repeat;
+  mask:radial-gradient(circle 11px at 0 46px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 46px,#0000 98%,#000) right/51% 100% no-repeat}
+.service:hover,.service:focus-within{transform:translateY(-6px) rotate(-1deg);box-shadow:none}
+.bilet-kod{position:absolute;top:0;left:0;right:0;height:46px;display:flex;align-items:center;padding:0 26px;background:linear-gradient(90deg,#4a90d9,var(--mavi));color:#fff;font:700 13px Consolas,monospace;letter-spacing:3px;border-bottom:2px dashed rgba(255,255,255,.7)}
+.service-number{color:var(--mavi)}.service-number i{background:var(--portakal)}
+.visa-item{background:#eef4fc}.visa-item:hover{background:var(--mavi);color:#fff}
+.kayan-serit{background:var(--gece);border:0}
+.serit-track span{color:#ffd58a;font-family:Consolas,monospace;text-transform:uppercase;letter-spacing:3px;animation:pano 3s steps(1) infinite}
+.serit-track span:nth-child(3n){animation-delay:1.2s}
+.serit-track span::after{content:"✈";color:#fff}
+@keyframes pano{0%{opacity:1}92%{opacity:.35}96%{opacity:1}}
+.brand-partner{background:#eef4fc}
+footer{background:var(--gece)}
+/* Logodaki ananas kutusu: bilet şeridinin sağında, kart üstüne gelince sallanır */
+.bilet-kod::after{content:"";position:absolute;right:22px;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:30%;background:linear-gradient(135deg,#ffc865,var(--portakal));rotate:12deg;box-shadow:0 3px 8px rgba(15,37,71,.25);transition:rotate .5s cubic-bezier(.3,1.8,.5,1),scale .5s cubic-bezier(.3,1.8,.5,1)}
+.service:hover .bilet-kod::after,.service:focus-within .bilet-kod::after{rotate:-12deg;scale:1.2}
+
+/* --- Vize listesi: her vize küçük bir bilet satırı. Bayrak mühür gibi, kesik çizgi bilet yırtığı, uçak "kalkış" yapar --- */
+.visa-dropdown{gap:10px}
+.visa-item{position:relative;gap:14px;padding:10px 46px 10px 12px;border:1px solid #d9e6f7;border-radius:10px;background:#f4f8fe;overflow:hidden;transition:background .3s,border-color .3s,color .3s,translate .3s}
+.visa-item img{width:30px;height:30px;object-fit:cover;border-radius:50%;box-shadow:0 0 0 2px #fff,0 0 0 3px #cfdcf0}
+.visa-item h4{flex:1;padding-left:14px;border-left:2px dashed #cfdcf0;font-size:14px;letter-spacing:.3px}
+.visa-item::after{content:"✈";position:absolute;right:16px;top:50%;translate:0 -50%;color:var(--portakal);font-size:16px}
+.visa-item:hover,.visa-item:focus-visible{background:linear-gradient(90deg,#4a90d9,var(--mavi));border-color:transparent;color:#fff;translate:4px 0}
+.visa-item:hover h4,.visa-item:focus-visible h4{border-left-color:rgba(255,255,255,.6)}
+.visa-item:hover img,.visa-item:focus-visible img{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--portakal)}
+.visa-item:hover::after,.visa-item:focus-visible::after{color:#ffd58a;animation:kalkis 1s ease-in-out infinite}
+.visa-item:focus-visible{outline:2px solid var(--portakal);outline-offset:2px}
+@keyframes kalkis{0%{translate:0 -50%;opacity:1}55%{translate:34px -110%;opacity:0}56%{translate:-26px -50%;opacity:0}100%{translate:0 -50%;opacity:1}}
+.visa-card:hover .visa-item,.visa-card:focus-within .visa-item{animation:vize-gel .45s cubic-bezier(.3,1.4,.5,1) both}
+.visa-item:nth-child(2){animation-delay:.06s}.visa-item:nth-child(3){animation-delay:.12s}.visa-item:nth-child(4){animation-delay:.18s}.visa-item:nth-child(5){animation-delay:.24s}
+@keyframes vize-gel{from{opacity:0;transform:translateX(-16px)}to{opacity:1;transform:none}}
+
+/* Dil değişince başlıklar kalkış panosu gibi dönerek yenilenir */
+.cevir.cevir{animation:cevir .55s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes cevir{from{opacity:0;transform:perspective(500px) rotateX(-90deg)}to{opacity:1;transform:none}}
+
+/* ================= BİNİŞ KARTI v2: hareket, hizalama, mobil uyum ================= */
+/* Hero: fotoğraf yavaşça yakınlaşır (Ken Burns), yazılar sırayla girer, altta kaydır işareti */
+.hero{background:var(--gece)}
+.hero::before{content:"";position:absolute;inset:-2%;z-index:0;background:linear-gradient(180deg,rgba(15,37,71,.3),rgba(15,37,71,.82)),url(images/LONDON.jpg) center/cover;animation:kenburns 24s ease-in-out infinite alternate}
+@keyframes kenburns{to{transform:scale(1.08) translate(-1%,-1%)}}
+.giris{animation:giris .9s cubic-bezier(.2,.7,.2,1) both}
+@keyframes giris{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.hero::after{content:"";position:absolute;bottom:26px;left:50%;z-index:3;width:22px;height:36px;margin-left:-11px;border:2px solid rgba(255,255,255,.7);border-radius:12px;background:radial-gradient(circle,#ffd58a 3px,transparent 4px) 50% 4px/100% 14px no-repeat;animation:fare 1.8s ease-in-out infinite}
+@keyframes fare{0%{background-position:50% 4px;opacity:1}70%{background-position:50% 18px;opacity:.3}100%{background-position:50% 4px;opacity:1}}
+
+/* Menü: logo çerçevesi, alt çizgili linkler, kaydırınca incelen çubuk */
+.navbar{transition:padding .3s ease,box-shadow .3s ease}
+.logo img{border-radius:10px;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 6px 16px rgba(15,37,71,.25);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.logo:hover img{transform:rotate(-2deg) scale(1.04)}
+.nav-links a{position:relative;padding:4px 0;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:var(--portakal);transform:scaleX(0);transform-origin:right;transition:transform .35s ease}
+.nav-links a:hover{color:#ffd58a}
+.nav-links a:hover::after,.nav-links a:focus-visible::after{transform:scaleX(1);transform-origin:left}
+
+/* TR/EN: tek düğme. Yalnızca öbür dil görünür: TR'deyken "English", EN'deyken "Türkçe". Tıklayınca dil değişir.
+   index.html'deki iki düğme yerinde durur; seçili olan gizlenir. Ekran okuyucu adı tasarim.js'te verilir. */
+.language-switch{gap:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+.language-switch button[aria-pressed="true"]{display:none}
+.language-switch button,.language-switch button[aria-pressed="false"]{display:inline-flex;align-items:center;gap:7px;width:auto;min-width:0;height:36px;padding:0 15px 0 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font:600 0/1 "Segoe UI",system-ui,sans-serif;letter-spacing:.2px;transition:background .25s,color .25s,border-color .25s}
+.language-switch button::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Ccircle cx='12' cy='12' r='10'/%3E%3Cpath d='M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.language-switch button::after{font-size:14px}
+.language-switch button[data-language="en"]::after{content:"English"}
+.language-switch button[data-language="tr"]::after{content:"Türkçe"}
+.language-switch button:hover{background:#fff;border-color:#fff;color:#2f6db5}
+.language-switch button:hover::before{transform:rotate(-25deg)}
+.language-switch button:focus-visible{outline:2px solid #ffd58a;outline-offset:3px}
+
+/* Başlıkların altında görünür olunca uzayan turuncu-mavi çizgi */
+.about-heading h2::after,.services-heading h2::after{content:"";display:block;width:0;height:4px;margin:14px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--portakal) 0 14px,transparent 14px 20px,var(--mavi) 20px);transition:width .9s .3s ease}
+.about-heading.in h2::after,.services-heading.in h2::after{width:90px}
+/* Hakkımızda: ana cümlenin altı fosforlu kalemle çizilir gibi */
+.about-copy .about-lead{display:inline;background:linear-gradient(transparent 62%,rgba(245,166,35,.3) 0) no-repeat 0 0/0% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background-size 1.2s .4s ease}
+.about-copy.in .about-lead{background-size:100% 100%}
+.about-lead + p{margin-top:20px}
+.about-values>span{padding:8px 14px;border:1px dashed #c9d8ee;border-radius:999px;background:#fff;transition:border-color .25s,translate .25s}
+.about-values>span:hover{border-style:solid;border-color:var(--mavi);translate:0 -2px}
+.about-values b::before{display:inline-block;transition:transform .4s}
+.about-values>span:hover b::before{transform:translateX(3px) rotate(-12deg)}
+/* Hizmetler: uçuş haritası gibi noktalı zemin; kartlar üstten hizalı */
+#hizmetlerimiz{background:radial-gradient(#dde8f7 1px,transparent 1.6px) 0 0/22px 22px,#fff}
+.services{align-items:start}
+@media (min-width:769px){.service{min-height:270px}.navbar.kaydi{padding-top:9px;padding-bottom:9px;box-shadow:0 8px 24px rgba(15,37,71,.28)}}
+
+/* Footer: başlıklar aynı hizada, turuncu çizgi, Instagram rozeti, linkler kayar */
+footer{padding:56px 8% 22px}
+.footer-sutun:first-child p:first-child{color:#fff;font-size:16px;font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:20px}
+.footer-sutun h4::after,.footer-sutun:first-child p:first-child::after{content:"";display:block;width:26px;height:3px;margin-top:8px;border-radius:3px;background:var(--portakal)}
+.footer-sutun a[href*="instagram"]{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid rgba(255,255,255,.22);border-radius:999px;transition:background .3s,color .3s,border-color .3s}
+.footer-sutun a[href*="instagram"]::before{content:"";width:16px;height:16px;background:currentColor;
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='black'/%3E%3C/svg%3E") center/contain no-repeat;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='3' y='3' width='18' height='18' rx='5'/%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Ccircle cx='17.5' cy='6.5' r='1' fill='black'/%3E%3C/svg%3E") center/contain no-repeat}
+.footer-sutun a[href*="instagram"]:hover{background:linear-gradient(135deg,#ffc865,var(--portakal));border-color:transparent;color:var(--gece)}
+.footer-sutun li a:not(.konum-ikonu){display:inline-block;transition:color .25s,translate .25s}
+.footer-sutun li a:not(.konum-ikonu):hover{translate:4px 0}
+
+/* Tablet: kartlar tek sütun, ortalı */
+@media (min-width:769px) and (max-width:900px){.services{grid-template-columns:1fr;max-width:620px}}
+/* Tablet + mobil menü: 1. satır logo + dil, 2. satır linkler */
+@media (max-width:900px){
+  .footer-ust{grid-template-columns:1fr 1fr}
+  .navbar{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px 12px;padding:10px 5%}
+  .logo{order:1}.language-switch{order:2;justify-self:end;margin:0}
+  .nav-links{order:3;grid-column:1/-1;display:flex;justify-content:center;gap:28px;width:100%;padding-top:8px;border-top:1px solid rgba(255,255,255,.18)}
+  .nav-links a{display:block;padding:4px 0;font-size:14px}
+  section{scroll-margin-top:110px}
+  .hero p{letter-spacing:2px;font-size:12px}
+  .services{max-width:560px}
+  footer{padding:44px 6% 20px}
+}
+@media (max-width:600px){
+  .nav-links{justify-content:space-between;gap:6px;text-align:left}
+  .nav-links a{padding:4px 0;font-size:13px;font-family:"Segoe UI",system-ui,sans-serif}
+  .logo img{height:34px}
+  section{scroll-margin-top:105px}
+  .hero::after{bottom:16px}
+  .footer-alt{align-items:flex-start;text-align:left}
+  .footer-ust{grid-template-columns:1fr}
+}
+
+
+/* ================= VİZE KARTI: PASAPORT (2026-12-21) =================
+   tasarim.js vize kartına .vize-tema .vize-pasaport sınıflarını ekler.
+   Bu bloğu ve tasarim.js'deki "VİZE KARTI: PASAPORT" bloğunu silersen bilet tasarımı geri gelir. */
+.visa-card.vize-tema{-webkit-mask:none;mask:none;padding-top:28px}
+.visa-card.vize-tema:hover,.visa-card.vize-tema:focus-within{transform:none}
+.visa-card.vize-tema:hover .visa-dropdown,.visa-card.vize-tema:focus-within .visa-dropdown,.visa-card.vize-tema.acik .visa-dropdown{max-height:900px;opacity:1;margin-top:20px}
+.visa-card.vize-tema .visa-dropdown{container-type:inline-size}
+.visa-card.vize-tema .visa-item{animation:none;translate:none}
+.visa-card.vize-tema .visa-item::after{animation:none}
+
+/* ---------- PASAPORT. Kapalıyken lacivert deri kapak; açılınca 3D döner, içeride damgalı pasaport sayfası ---------- */
+.visa-card.vize-pasaport{perspective:1600px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' fill='none' stroke='rgba%2829%2C47%2C85%2C.09%29' stroke-width='1.6'%3E%3Ccircle cx='50' cy='50' r='30'/%3E%3Cellipse cx='50' cy='50' rx='13' ry='30'/%3E%3Cpath d='M20 50h60M24 36h52M24 64h52M14 64c-7-16-4-34 10-48M86 64c7-16 4-34-10-48'/%3E%3C/svg%3E") 50% 78%/150px no-repeat,repeating-linear-gradient(0deg,transparent 0 23px,rgba(29,47,85,.07) 23px 24px),#f7f1df}
+.visa-card.vize-pasaport .service-number{color:#9b2c2c}
+.visa-card.vize-pasaport .service-number i{background:#9b2c2c}
+.visa-card.vize-pasaport h3{font-family:Georgia,"Times New Roman",serif;color:#1d2f55}
+.visa-card.vize-pasaport p{color:#5b5446}
+.pasaport-kapak{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:14px;color:#e2c271;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .28 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/140px,radial-gradient(120% 90% at 30% 20%,#25447f,#142a55 60%,#0c1b3a);
+  box-shadow:inset 10px 0 16px rgba(0,0,0,.35),inset 0 0 0 1px rgba(255,255,255,.06);
+  transform-origin:left center;backface-visibility:hidden;transition:transform .9s cubic-bezier(.6,.05,.3,1),opacity .3s .6s}
+.pasaport-kapak::before{content:"";position:absolute;inset:10px;border:1px dashed rgba(226,194,113,.45);border-radius:9px}
+.pasaport-kapak .amblem{width:72px;height:72px;margin-bottom:4px;fill:none;stroke:#e2c271;stroke-width:2;filter:drop-shadow(0 1px 0 rgba(0,0,0,.45))}
+.pasaport-kapak b{font:700 20px/1 Georgia,serif;letter-spacing:6px;background:linear-gradient(180deg,#f7e3a1,#c99a3e 55%,#f1d98e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pasaport-kapak small{font:600 11px Georgia,serif;letter-spacing:5px;color:#d9b866}
+.pasaport-kapak em{margin-top:10px;font:italic 13px Georgia,serif;color:rgba(226,194,113,.85)}
+.visa-card.vize-pasaport:hover .pasaport-kapak,.visa-card.vize-pasaport:focus-within .pasaport-kapak,.visa-card.vize-pasaport.acik .pasaport-kapak{transform:rotateY(-165deg);opacity:0;pointer-events:none}
+.visa-card.vize-pasaport .visa-dropdown{display:grid;grid-template-columns:1fr 1fr;gap:14px 8px;justify-items:center;padding:4px 0}
+.visa-card.vize-pasaport .visa-item{--ink:#1f3a8a;--r:-6deg;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:min(118px,47cqi);height:88px;padding:8px;border:0;border-radius:0;background:none;color:var(--ink);text-align:center;rotate:var(--r);mix-blend-mode:multiply;overflow:visible}
+.visa-card.vize-pasaport .visa-item::before{content:"";position:absolute;inset:0;border:3px solid var(--ink);border-radius:8px;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/90px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/90px}
+.visa-card.vize-pasaport .visa-item::after{content:none}
+.visa-card.vize-pasaport .visa-item img{width:26px;height:auto;border-radius:2px;box-shadow:none;opacity:.85;filter:grayscale(.25) contrast(1.1);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/60px;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") 0 0/60px}
+.visa-card.vize-pasaport .visa-item h4{flex:none;padding:0;border:0;font:800 10px/1.25 "Segoe UI",sans-serif;letter-spacing:1.1px;text-transform:uppercase;opacity:.9;text-shadow:0 0 .6px var(--ink)}
+.visa-card.vize-pasaport .visa-item:nth-child(1){--ink:#1f3a8a;--r:-8deg;width:min(104px,44cqi);height:104px}
+.visa-card.vize-pasaport .visa-item:nth-child(1)::before{border-radius:50%}
+.visa-card.vize-pasaport .visa-item:nth-child(2){--ink:#b3261e;--r:5deg}
+.visa-card.vize-pasaport .visa-item:nth-child(2)::before{border-radius:3px}
+.visa-card.vize-pasaport .visa-item:nth-child(3){--ink:#1e7a4c;--r:-3deg;width:min(132px,48cqi);height:84px}
+.visa-card.vize-pasaport .visa-item:nth-child(3)::before{border-radius:50%}
+.visa-card.vize-pasaport .visa-item:nth-child(4){--ink:#6b3fa0;--r:7deg}
+.visa-card.vize-pasaport .visa-item:nth-child(4)::before{border:6px double var(--ink);border-radius:6px}
+.visa-card.vize-pasaport .visa-item:nth-child(5){--ink:#8a1c2b;--r:-4deg;grid-column:1/-1;width:min(156px,70cqi);height:70px}
+.visa-card.vize-pasaport .visa-item:nth-child(5)::before{border-style:dashed;border-radius:16px}
+.visa-card.vize-pasaport .visa-item:nth-child(1){--d:.45s}.visa-card.vize-pasaport .visa-item:nth-child(2){--d:.6s}.visa-card.vize-pasaport .visa-item:nth-child(3){--d:.75s}.visa-card.vize-pasaport .visa-item:nth-child(4){--d:.9s}.visa-card.vize-pasaport .visa-item:nth-child(5){--d:1.05s}
+.visa-card.vize-pasaport:hover .visa-item,.visa-card.vize-pasaport:focus-within .visa-item,.visa-card.vize-pasaport.acik .visa-item{animation:kut .55s cubic-bezier(.2,.9,.3,1.2) var(--d,0s) both}
+.visa-card.vize-pasaport:hover .visa-item:hover,.visa-card.vize-pasaport:focus-within .visa-item:focus-visible,.visa-card.vize-pasaport.acik .visa-item:hover{animation:kut .55s cubic-bezier(.2,.9,.3,1.2) var(--d,0s) both,bas .45s ease-out}
+.visa-card.vize-pasaport .visa-item:focus-visible{outline:2px dashed var(--ink);outline-offset:5px}
+@keyframes kut{0%{opacity:0;transform:scale(2.3)}55%{opacity:1;transform:scale(.9)}78%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes bas{0%{scale:1}30%{scale:1.3;opacity:.35}65%{scale:.94;opacity:1}100%{scale:1}}
+
+/* Hareket azaltılmışsa: kapak yok, pasaport sayfası doğrudan açık */
+@media (prefers-reduced-motion:reduce){
+  .visa-card.vize-pasaport .pasaport-kapak{display:none}
+  .visa-card.vize-pasaport .visa-dropdown{max-height:900px;opacity:1;margin-top:20px}
+}
+
+/* ================= UÇAK POSTASI ŞERİDİ (2026-12-21) =================
+   Footer'ın üst kenarında kırmızı-beyaz-mavi çapraz çizgiler (oneri-3'ten). Silince eski kenar döner. */
+footer{border-top:8px solid;border-image:repeating-linear-gradient(135deg,#d2553b 0 14px,#fff 14px 28px,#2f6db5 28px 42px,#fff 42px 56px) 8}
+
+/* ================= HERO: İKİYE BÖLÜNMÜŞ (2026-12-21) =================
+   Solda başlık ve buton, sağda çerçeveli fotoğraf. Uçak ve yavaş yakınlaşma çerçevenin içinde sürer.
+   Bu bloğu silersen tam ekran fotoğraf geri gelir. */
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:56px;justify-items:start;align-items:start;min-height:0;padding:64px 8% 84px;text-align:left;color:var(--gece);background:radial-gradient(#dde8f7 1px,transparent 1.6px) 0 0/22px 22px,linear-gradient(180deg,#eef5ff,#fff8ec)}
+.hero::before{content:none}
+.hero h1{grid-column:1;grid-row:2;max-width:13ch;margin-bottom:16px;color:var(--gece);font-size:clamp(34px,4.4vw,58px)}
+.hero p{grid-column:1;grid-row:3;margin-bottom:28px;color:#a35f00}
+.hero .btn{grid-column:1;grid-row:4}
+.hero .deco{position:relative;inset:auto;grid-column:2;grid-row:1/6;align-self:center;justify-self:stretch;aspect-ratio:5/4;border-radius:28px;overflow:hidden;isolation:isolate;box-shadow:18px 18px 0 -4px #ffc865,0 24px 48px rgba(15,37,71,.22)}
+.hero .deco::before{content:"";position:absolute;inset:-2%;z-index:-1;background:linear-gradient(180deg,rgba(15,37,71,.05),rgba(15,37,71,.45)),url(images/LONDON.jpg) center/cover;animation:kenburns 24s ease-in-out infinite alternate}
+.hero::after{border-color:rgba(15,37,71,.35);background-image:radial-gradient(circle,#f5a623 3px,transparent 4px)}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;grid-template-rows:none;justify-items:center;min-height:0;padding:40px 6% 56px;text-align:center}
+  .hero h1,.hero p,.hero .btn,.hero .deco{grid-column:1;grid-row:auto}
+  .hero h1{max-width:none}
+  .hero .deco{order:5;width:100%;margin-top:32px;aspect-ratio:16/10;box-shadow:10px 10px 0 -3px #ffc865,0 16px 32px rgba(15,37,71,.2)}
+  .hero::after{display:none}
+}
+
+/* ================= HAKKIMIZDA: UÇUŞ ROTASI (2026-12-21) =================
+   Metnin solunda IST'den inen kesik çizgili rota; kaydırdıkça dolu mavi çizgi uzar, uçak iner, duraklar yanar.
+   Soluk başlangıç yalnızca JS "rota-hazir" sınıfını ekleyince geçerli: JS çalışmazsa metinler normal görünür.
+   Bu bloğu ve tasarim.js'deki "HAKKIMIZDA: UÇUŞ ROTASI" bloğunu silersen bölüm eski hâline döner. */
+.rota-hazir .about-copy{position:relative;max-width:820px;padding-top:44px;padding-left:84px;text-align:left}
+.rota-hazir .about-values{justify-content:flex-start}
+.rota{position:absolute;left:0;top:0;bottom:0;width:60px;pointer-events:none}
+.rota-ist{position:absolute;left:30px;top:0;translate:-50% 0;padding:3px 6px;border:1px solid #cfdcf0;border-radius:4px;background:#fff;color:#2f6db5;font:700 11px/1 Consolas,"Courier New",monospace;letter-spacing:1.5px}
+.rota-cizgi,.rota-dolu{position:absolute;left:29px;top:var(--ust,26px);width:2px;height:var(--boy,0px)}
+.rota-cizgi{background:repeating-linear-gradient(180deg,#cfdcf0 0 6px,transparent 6px 12px)}
+.rota-dolu{border-radius:2px;background:#2f6db5;transform-origin:top;transform:scaleY(0)}
+.rota-ucak{position:absolute;z-index:2;left:30px;top:var(--ust,26px);color:#f5a623;font-size:20px;line-height:1;text-shadow:0 2px 6px rgba(245,166,35,.45);transform:translate(-50%,-50%) rotate(90deg)}
+.rota-nokta{position:absolute;z-index:1;left:30px;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#d5dbe3;box-shadow:0 0 0 3px #f6f5f1;transform:translateY(var(--y,0px));transition:background .3s}
+.rota-nokta.yandi{background:#f5a623;animation:pit .45s cubic-bezier(.3,1.8,.5,1)}
+@keyframes pit{50%{scale:1.7}}
+/* Durak metinleri: soluk (0.35) ve hafif sağda başlar, uçak gelince yerine kayar */
+.rota-hazir .about-copy>p,.rota-hazir .about-values>span{opacity:.35;translate:18px 0;transition:opacity .6s ease,translate .6s ease,color .4s,border-color .25s,text-decoration-color .8s .2s}
+.rota-hazir .about-values>span{translate:-12px 0}
+.rota-hazir .about-copy>p.durak-acik,.rota-hazir .about-values.durak-acik>span{opacity:1;translate:none}
+.rota-hazir .about-values.durak-acik>span:hover{translate:0 -2px}
+.rota-hazir .about-values.durak-acik>span:nth-child(2){transition-delay:.15s}
+.rota-hazir .about-values.durak-acik>span:nth-child(3){transition-delay:.3s}
+/* Ana cümle: kayabilmesi için blok; fosforlu kalem her satırın altında kalın turuncu çizgi olarak belirir */
+.rota-hazir .about-copy .about-lead{display:block;background:none;text-decoration:underline;text-decoration-thickness:.42em;text-underline-offset:-.22em;text-decoration-skip-ink:none;text-decoration-color:rgba(245,166,35,0)}
+.rota-hazir .about-copy .about-lead.durak-acik{text-decoration-color:rgba(245,166,35,.32)}
+/* "Sıradaki durak" satırı: uçak en alta gelince turuncu olur */
+.about-copy .about-next{margin:26px 0 0;color:#3f4b5e;font:700 12px/1.4 Consolas,"Courier New",monospace;letter-spacing:1.5px;text-transform:uppercase}
+.rota-hazir .about-copy .about-next.durak-acik{color:#f5a623}
+.rota-hazir .about-copy>p.about-next:not(.durak-acik){opacity:.75}
+@media (max-width:768px){
+  .rota-hazir .about-copy{padding-top:40px;padding-left:46px}
+  .rota{width:32px}
+  .rota-ist{left:16px;padding:2px 4px;font-size:10px}
+  .rota-cizgi,.rota-dolu{left:15px}
+  .rota-ucak{left:16px;font-size:17px}
+  .rota-nokta{left:16px}
+}

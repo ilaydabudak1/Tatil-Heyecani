@@ -1,0 +1,175 @@
+// Biniş Kartı tasarımı: kaydırınca belirme, hero'da uçan uçak, bilet şeritleri.
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var els = document.querySelectorAll(".about-heading,.services-heading,.service,.brand-partner,.footer-sutun");
+  els.forEach(function (el, i) { el.classList.add("rv"); el.style.transitionDelay = (i % 3) * 110 + "ms"; });
+  if (reduce || !("IntersectionObserver" in window)) {
+    els.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+  var hero = document.querySelector(".hero");
+  if (hero) {
+    var deco = document.createElement("div");
+    deco.className = "deco";
+    deco.setAttribute("aria-hidden", "true");
+    deco.innerHTML = '<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice"><path id="rota" d="M-40 520 C 300 160, 820 120, 1260 380"/>' +
+      '<text class="ucak" dy="12">✈<animateMotion dur="10s" repeatCount="indefinite" rotate="auto"><mpath href="#rota"/></animateMotion></text></svg>';
+    hero.prepend(deco);
+  }
+  ["IST ✈ DXB", "CHECK-IN", "VISA • GATE 3"].forEach(function (code, i) {
+    var card = document.querySelectorAll(".service")[i];
+    if (!card) return;
+    var t = document.createElement("span");
+    t.className = "bilet-kod"; t.setAttribute("aria-hidden", "true"); t.textContent = code;
+    card.prepend(t);
+  });
+})();
+
+// Dil değişince başlıklar kalkış panosu gibi dönerek yenilenir.
+(function () {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("[data-language]").forEach(function (button) {
+    button.addEventListener("click", function () {
+      document.querySelectorAll(".hero h1,.hero p,.hero .btn,section h2,.section-kicker,.service h3,.visa-item h4").forEach(function (el, i) {
+        el.classList.remove("cevir");
+        void el.offsetWidth; // animasyonu baştan başlatmak için
+        el.style.animationDelay = Math.min(i, 10) * 40 + "ms";
+        el.classList.add("cevir");
+      });
+    });
+  });
+  document.addEventListener("animationend", function (e) {
+    if (e.animationName === "cevir" || e.animationName === "giris") { e.target.classList.remove("cevir", "giris"); e.target.style.animationDelay = ""; }
+  });
+})();
+
+// Hero yazıları sırayla girer; menü kaydırınca incelir.
+(function () {
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!reduce) {
+    document.querySelectorAll(".hero h1,.hero p,.hero .btn").forEach(function (el, i) {
+      el.style.animationDelay = 150 + i * 200 + "ms";
+      el.classList.add("giris");
+    });
+  }
+  var nav = document.querySelector(".navbar");
+  if (!nav) return;
+  var guncelle = function () { nav.classList.toggle("kaydi", window.scrollY > 40); };
+  window.addEventListener("scroll", guncelle, { passive: true });
+  guncelle();
+})();
+
+// ================= VİZE KARTI: PASAPORT (2026-12-21) =================
+// Vize kartı lacivert pasaport kapağı gibi görünür; üstüne gelince/dokununca kapak açılır,
+// içeride vizeler damga olarak basılır. Bu bloğu ve style.css'teki "VİZE KARTI: PASAPORT"
+// bloğunu silersen bilet tasarımı geri gelir.
+(function () {
+  var kart = document.querySelector(".visa-card");
+  if (!kart) return;
+  kart.classList.add("vize-tema", "vize-pasaport");
+  var serit = kart.querySelector(".bilet-kod"); // yalnızca vize kartının bilet şeridi kalkar
+  if (serit) serit.remove();
+
+  // Telefonda hover yok: karta dokununca açılır/kapanır (linke dokunmak linki açar).
+  kart.addEventListener("click", function (e) { if (!e.target.closest("a")) kart.classList.toggle("acik"); });
+
+  // Dil düğmesine basılınca (script.js metni değiştirdikten sonra) çalışır.
+  function dilDegisince(fn) { document.querySelectorAll("[data-language]").forEach(function (b) { b.addEventListener("click", fn); }); }
+
+  var kapak = document.createElement("div");
+  kapak.className = "pasaport-kapak";
+  kapak.setAttribute("aria-hidden", "true");
+  kapak.innerHTML = '<svg class="amblem" viewBox="0 0 100 100"><circle cx="50" cy="50" r="30"/><ellipse cx="50" cy="50" rx="13" ry="30"/>' +
+    '<path d="M20 50h60M24 36h52M24 64h52M14 64c-7-16-4-34 10-48M86 64c7-16 4-34-10-48"/></svg><b>PASAPORT</b><small>PASSPORT</small><em></em>';
+  kart.appendChild(kapak);
+  var baslik = function () { kapak.querySelector("em").textContent = kart.querySelector("h3").textContent; };
+  baslik();
+  dilDegisince(baslik);
+})();
+
+// ================= TR/EN TEK DÜĞME (2026-12-21) =================
+// Görünen düğmenin ekran okuyucu adı "English" / "Türkçe" olur. Klavyeyle dil değişince
+// basılan düğme gizlendiği için odak yeni görünen düğmeye taşınır.
+(function () {
+  var adlar = { en: "English", tr: "Türkçe" };
+  document.querySelectorAll(".language-switch [data-language]").forEach(function (b) {
+    b.setAttribute("aria-label", adlar[b.dataset.language] || b.textContent);
+    b.setAttribute("lang", b.dataset.language);
+    b.addEventListener("click", function () {
+      var gorunen = document.querySelector('.language-switch [data-language][aria-pressed="false"]');
+      if (gorunen && document.activeElement === b) gorunen.focus();
+    });
+  });
+})();
+
+// ================= HAKKIMIZDA: UÇUŞ ROTASI (2026-12-21) =================
+// Kaydırdıkça IST'den inen rota dolar, uçak iner, 4 durak (ana cümle, 2 paragraf, değerler) sırayla yanar.
+// İlerleme 0-1: bölüm ekranın altından girince 0, alt kenarı ekranın ortasına gelince 1. Yukarı kaydırınca geri döner.
+// Hata olursa "rota-hazir" sınıfı kaldırılır, metinler normal görünür.
+(function () {
+  var bolum = document.getElementById("hakkimizda");
+  var metin = bolum && bolum.querySelector(".about-copy");
+  if (!metin) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var rota = document.createElement("div");
+  try {
+    var paragraflar = metin.querySelectorAll(":scope > p:not(.about-lead):not(.about-next)");
+    var duraklar = [metin.querySelector(".about-lead"), paragraflar[0], paragraflar[1], metin.querySelector(".about-values")].filter(Boolean);
+    var son = metin.querySelector(".about-next");
+    rota.className = "rota";
+    rota.setAttribute("aria-hidden", "true");
+    rota.innerHTML = '<span class="rota-ist">IST</span><span class="rota-cizgi"></span><span class="rota-dolu"></span>' +
+      duraklar.map(function () { return '<span class="rota-nokta"></span>'; }).join("") + '<span class="rota-ucak">✈</span>';
+    metin.insertBefore(rota, metin.firstChild);
+    var dolu = rota.querySelector(".rota-dolu"), ucak = rota.querySelector(".rota-ucak"), noktalar = rota.querySelectorAll(".rota-nokta");
+    var UST = 26, boy = 0, durakY = [], p = -1, bekliyor = false;
+
+    var ilerleme = function () {
+      if (reduce) return 1;
+      var r = bolum.getBoundingClientRect(), vh = window.innerHeight;
+      return Math.min(1, Math.max(0, (vh - r.top) / (vh / 2 + r.height)));
+    };
+    var guncelle = function () {
+      bekliyor = false;
+      var yeni = ilerleme();
+      if (yeni === p) return;
+      p = yeni;
+      var y = UST + p * boy;
+      dolu.style.transform = "scaleY(" + p + ")";
+      ucak.style.transform = "translate(-50%,-50%) translateY(" + (p * boy).toFixed(1) + "px) rotate(90deg)";
+      duraklar.forEach(function (d, i) {
+        var geldi = y >= durakY[i] - 4;
+        d.classList.toggle("durak-acik", geldi);
+        noktalar[i].classList.toggle("yandi", geldi);
+      });
+      if (son) son.classList.toggle("durak-acik", p >= 0.99);
+    };
+    // Durakların yeri: metin uzunluğu değişince (dil, ekran genişliği) yeniden ölçülür.
+    var olc = function () {
+      var bitis = son ? son.offsetTop + son.offsetHeight / 2 : metin.offsetHeight;
+      boy = Math.max(0, bitis - UST);
+      rota.style.setProperty("--ust", UST + "px");
+      rota.style.setProperty("--boy", boy + "px");
+      durakY = duraklar.map(function (d) { return d.offsetTop + Math.min(12, d.offsetHeight / 2); });
+      noktalar.forEach(function (n, i) { n.style.setProperty("--y", durakY[i] + "px"); });
+      p = -1;
+      guncelle();
+    };
+
+    bolum.classList.add("rota-hazir");
+    olc();
+    window.addEventListener("scroll", function () {
+      if (!bekliyor) { bekliyor = true; window.requestAnimationFrame(guncelle); }
+    }, { passive: true });
+    window.addEventListener("resize", olc);
+    if ("ResizeObserver" in window) new ResizeObserver(olc).observe(metin);
+  } catch (hata) {
+    bolum.classList.remove("rota-hazir");
+    if (rota.parentNode) rota.remove();
+    console.warn("Uçuş rotası animasyonu kapatıldı:", hata);
+  }
+})();
