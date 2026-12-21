@@ -20,6 +20,7 @@ const translations = {
         "about.value1": "Güvenilir planlama",
         "about.value2": "Size özel destek",
         "about.value3": "Zahmetsiz yolculuk",
+        "about.nextStop": "Sıradaki durak: sizin tatiliniz",
         "services.kicker": "İhtiyacınız olan her şey, tek noktada",
         "services.title": "Hizmetlerimiz",
         "services.subtitle": "Seyahatinizin her adımını güvenle planlamanız için buradayız.",
@@ -74,6 +75,7 @@ const translations = {
         "about.value1": "Reliable planning",
         "about.value2": "Personal support",
         "about.value3": "Effortless travel",
+        "about.nextStop": "Next stop: your holiday",
         "services.kicker": "Everything you need, all in one place",
         "services.title": "Our Services",
         "services.subtitle": "We are here to help you plan every step of your journey with confidence.",
@@ -104,7 +106,7 @@ const translations = {
         "footer.corporate": "Company",
         "footer.contact": "Contact",
         "footer.locationTitle": "Open location in Google Maps",
-        "footer.address": "Ergenekon Mahallesi, Halaskargazi Avenue No:13/1, Harbiye, Istanbul, Türkiye 34367",
+        "footer.address": "Katipmustafa Çelebi Mah., Sıraselviler Ave., Güney İş Hanı (Musical Instruments Bazaar) No: 30/38, Beyoğlu, Istanbul, Türkiye",
         "footer.copyright": "© 2026 Tatil Heyecanı. All rights reserved."
     }
 };
