@@ -76,6 +76,11 @@
 
   // Telefonda hover yok: karta dokununca açılır/kapanır (linke dokunmak linki açar).
   kart.addEventListener("click", function (e) { if (!e.target.closest("a")) kart.classList.toggle("acik"); });
+  // Klavye: kart odaktayken Enter/Boşluk açar-kapar; Tab ile içerideki bir vizeye gelinirse pasaport açılır.
+  kart.addEventListener("keydown", function (e) {
+    if (e.target === kart && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); kart.classList.toggle("acik"); }
+  });
+  kart.addEventListener("focusin", function (e) { if (e.target.closest("a")) kart.classList.add("acik"); });
 
   // Dil düğmesine basılınca (script.js metni değiştirdikten sonra) çalışır.
   function dilDegisince(fn) { document.querySelectorAll("[data-language]").forEach(function (b) { b.addEventListener("click", fn); }); }
@@ -225,4 +230,59 @@
     '<feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  2.2 0 0 0 -0.95"/></filter>';
   document.body.appendChild(svg);
   logo.classList.add("logo-seffaf");
+})();
+
+// ================= FOOTER GECE UÇUŞU (2026-12-21) =================
+// Uçak, footer ekrana girince altın rota boyunca ~10 saniyede süzülür; burnu rotanın yönüne bakar.
+// Yalnızca ekranın gördüğü rota parçası kullanılır (dar ekranda da uçak hep görünür kısımda uçar).
+// Footer ekranda değilken requestAnimationFrame durur; yıldızlar da (footer.gece-aktif yoksa) durur.
+// Hareket azaltılmışsa uçak rotanın ortasında sabit kalır. JS yoksa index.html'deki sabit konumda durur.
+(function () {
+  var footer = document.getElementById("iletisim");
+  var gok = footer && footer.querySelector(".gece-gok");
+  var yol = gok && gok.querySelector("#gece-rota");
+  var ucak = gok && gok.querySelector(".gece-ucak");
+  if (!yol || !ucak || !yol.getTotalLength) return;
+  var svg = gok.querySelector("svg");
+  var L = yol.getTotalLength(), SURE = 10000;
+  var koy = function (t) {
+    var s = t * L, p = yol.getPointAtLength(s);
+    var a = yol.getPointAtLength(Math.max(0, s - 2)), b = yol.getPointAtLength(Math.min(L, s + 2));
+    var aci = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+    ucak.setAttribute("transform", "translate(" + p.x.toFixed(1) + " " + p.y.toFixed(1) + ") rotate(" + aci.toFixed(1) + ")");
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { koy(0.5); return; }
+
+  // Görünen rota aralığı [tBas, tSon]: SVG kırpıldığı için ekranın sol/sağ kenarına denk gelen rota noktaları.
+  var tBas = 0, tSon = 1;
+  var olc = function () {
+    var r = svg.getBoundingClientRect(), m = svg.getScreenCTM();
+    if (!m || !r.width) return;
+    var x0 = (r.left - m.e) / m.a - 30, x1 = (r.right - m.e) / m.a + 30, ilk = null, son = null;
+    for (var i = 0; i <= 200; i++) {
+      var x = yol.getPointAtLength(L * i / 200).x;
+      if (x >= x0 && ilk === null) ilk = i / 200;
+      if (x <= x1) son = i / 200;
+    }
+    tBas = ilk === null ? 0 : ilk; tSon = son === null ? 1 : son;
+  };
+
+  var oran = 0, onceki = 0, calisiyor = false, kimlik = 0;
+  var kare = function (zaman) {
+    if (!calisiyor) return;
+    if (onceki) oran = (oran + (zaman - onceki) / SURE) % 1;
+    onceki = zaman;
+    koy(tBas + oran * (tSon - tBas));
+    kimlik = window.requestAnimationFrame(kare);
+  };
+  if (!("IntersectionObserver" in window)) { koy(0.5); return; }
+  olc();
+  koy(tBas);
+  window.addEventListener("resize", olc);
+  new IntersectionObserver(function (girdiler) {
+    var gorunur = girdiler[0].isIntersecting;
+    footer.classList.toggle("gece-aktif", gorunur);
+    if (gorunur && !calisiyor) { calisiyor = true; onceki = 0; olc(); kimlik = window.requestAnimationFrame(kare); }
+    else if (!gorunur && calisiyor) { calisiyor = false; window.cancelAnimationFrame(kimlik); }
+  }).observe(gok);
 })();
