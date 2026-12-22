@@ -858,7 +858,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif}
 .about-imza a:hover,.about-imza a:focus-visible{color:#6f5422;background-size:100% 1px}
 .about-imza a:focus-visible{outline:2px solid var(--altin);outline-offset:4px;border-radius:2px}
 .rota-hazir .about-imza::before{margin-left:0}
-.rota-hazir .about-imza{opacity:.45;translate:0 10px;transition:opacity .8s .25s ease,translate .8s .25s ease}
+.rota-hazir .about-imza{opacity:.45;translate:0 10px;transition:opacity .6s ease,translate .6s ease}
 .rota-hazir .about-imza.imza-acik,.rota-hazir .about-imza:focus-within{opacity:1;translate:none}
 .rota-hazir .about-imza:focus-within{transition:none}
 /* İmzanın yanında altın balmumu mühür: mektubu "Oygut Travel" mühürler. Uçak son durağa varınca
@@ -877,11 +877,11 @@ body{font-family:"Segoe UI",system-ui,sans-serif}
 .rota-hazir .about-imza::before{margin-left:0}
 .rota-hazir .about-imza{justify-content:start}
 .rota-hazir .about-imza:not(.imza-acik)::after{opacity:0}
-.rota-hazir .about-imza.imza-acik::after{animation:muhur-bas .7s .35s cubic-bezier(.2,.9,.3,1.2) both}
+.rota-hazir .about-imza.imza-acik::after{animation:muhur-bas .7s .1s cubic-bezier(.2,.9,.3,1.2) both}
 @keyframes muhur-bas{0%{opacity:0;scale:1.9;rotate:-40deg}55%{opacity:1;scale:.9;rotate:-8deg}75%{scale:1.04}100%{opacity:1;scale:1;rotate:-12deg}}
 /* Basılınca etrafa yayılan ince altın halka (imza kutusunun arka planında, mührün merkezinde) */
 .about-imza{--m:62px}
-.rota-hazir .about-imza.imza-acik{background:radial-gradient(circle closest-side,transparent 0 94%,rgba(212,175,106,.55) 95% 98%,transparent 99%) no-repeat;background-size:0 0;animation:muhur-halka .9s .65s ease-out both}
+.rota-hazir .about-imza.imza-acik{background:radial-gradient(circle closest-side,transparent 0 94%,rgba(212,175,106,.55) 95% 98%,transparent 99%) no-repeat;background-size:0 0;animation:muhur-halka .9s .4s ease-out both}
 @keyframes muhur-halka{0%{background-size:var(--m) var(--m);background-position:0 calc(50% + 12px)}95%{background-size:calc(var(--m) * 2.4) calc(var(--m) * 2.4);background-position:calc(var(--m) * -.7) calc(50% + 12px)}100%{background-size:0 0}}
 @media (max-width:768px){.about-imza{--m:52px;column-gap:14px}.about-imza::after{width:52px;height:52px;font-size:19px}}
 

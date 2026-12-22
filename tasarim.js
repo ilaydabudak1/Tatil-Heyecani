@@ -153,7 +153,8 @@
         noktalar[i].classList.toggle("yandi", geldi);
       });
       if (son) son.classList.toggle("durak-acik", p >= 0.99);
-      if (imza) imza.classList.toggle("imza-acik", p >= 0.99);
+      // İmza (Oygut rozeti): rota bitince YA DA kendisi ekranın alt %20'lik kısmının üstüne çıkınca açılır.
+      if (imza) imza.classList.toggle("imza-acik", p >= 0.99 || imza.getBoundingClientRect().top < window.innerHeight * 0.8);
     };
     // Durakların yeri: metin uzunluğu değişince (dil, ekran genişliği) yeniden ölçülür.
     var olc = function () {
